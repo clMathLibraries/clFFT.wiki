@@ -11,7 +11,7 @@ This repository follows the [git flow](http://nvie.com/posts/a-successful-git-br
 * [clFFT testing](wiki/Testing)
 
 ### Contributing code
-* [Contributing guidelines for pull requests]( https://github.com/kknox/clFFT/blob/develop/CONTRIBUTING.md )
+* [Contributing guidelines for pull requests]( https://github.com/clMathLibraries/clFFT/blob/develop/CONTRIBUTING.md )
 * [clMATH Coding Style Guidelines](wiki/CodingGuidelines)
 
 ### Python wrapper for clFFT
