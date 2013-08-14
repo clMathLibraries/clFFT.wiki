@@ -1,6 +1,6 @@
 ## clFFT Tests
 
-The clFFT test suite is based on the googletest framework. The test sources are located in ./src/tests/library. When the test code is built, there is a single test executable that is created called clAmdFft.Runtime.Test. This is the program to run in order to verify the functional correctness of the library.
+The clFFT test suite is based on the googletest framework. The test sources are located in ./src/tests/library. When the test code is built, there is a single test executable that is created called Test. This is the program to run in order to verify the functional correctness of the library.
 
 ## Setting up the tests to run
 
@@ -9,7 +9,7 @@ The cmake generated build projects define an INSTALL target that can be built, w
 The test executable uses the FFTW library to validate answers. FFTW needs to be installed to successfully build and run the tests. Find below the help message given by the test program. The test program takes in various parameters to control the scope of test cases to be executed.
 
 ```Batchfile
-C:\clFFT\bin\package\bin64>clAmdFft.Runtime.Test.exe -h
+C:\clFFT\bin\package\bin64>Test.exe -h
 
 clFFT client API version:  2.1.0
 clFFT runtime version:     2.1.0
@@ -49,7 +49,7 @@ The exact time it takes for the test executables to finish is dependent on the h
 There are 2 groups of tests that the program runs. The first group is the individually named unit tests that tests exactly the same transform problem every time. The second group is the random tests that we will cover later. The first group of tests can be filtered using gtest filters. Example of running only tests that run power-of-2 transform lengths is shown below.
 
 ```Batchfile
-C:\clFFT\bin\package\bin64>clAmdFft.Runtime.Test.exe --gtest_filter=*pow2*
+C:\clFFT\bin\package\bin64>Test.exe --gtest_filter=*pow2*
 
 clFFT client API version:  2.1.0
 clFFT runtime version:     2.1.0
@@ -92,7 +92,7 @@ Negative test filters are also available with the '-' operator to filter out tes
 When the test program is run without any options, it runs standard unit tests available and also a set of random test cases. These random tests choose the parameters of FFT transform randomly and tests them. By default, the program runs 2000 random tests. But the number of random tests can be controlled. Also, using the verbose switch gives useful information on the kind of transform that is tested. Here is an example:
 
 ```Batchfile
-C:\clFFT\bin\package\bin64>clAmdFft.Runtime.Test.exe -r 5 -v --gtest_filte
+C:\clFFT\bin\package\bin64>Test.exe -r 5 -v --gtest_filte
 
 clFFT client API version:  2.1.0
 clFFT runtime version:     2.1.0

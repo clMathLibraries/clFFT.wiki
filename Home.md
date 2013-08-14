@@ -15,7 +15,7 @@ This repository follows the [git flow](http://nvie.com/posts/a-successful-git-br
 * [clMATH Coding Style Guidelines](wiki/CodingGuidelines)
 
 ### Python wrapper for clFFT
-*   Python wrappers/bindings [gpyfft](https://github.com/geggo/gpyfft) are available that will call into the clAmdFft library
+*   Python wrappers/bindings [gpyfft](https://github.com/geggo/gpyfft) are available that will call into the clFFT library, through our compatibility clAmdFft.h header
 
 ## Cloning clFFT source from GitHub
 There are a variety of git clients for both the Windows® and Linux® platforms. For those familiar with git, the quick instructions is to issue a `git clone <https://github.com/clMathLibraries/clFFT>` command with a preferred git client. For those not familiar with git, first install a git client on the host OS in order to 'clone' the BLAS code onto the computer. For Linux ®, if git is not included in your distribution (type git –version at the commandline to verify), then most likely the native OS's package manager system can be used to easily install the git package.  The package is usually called 'git' or 'git-core'. 

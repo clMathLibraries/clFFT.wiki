@@ -16,7 +16,7 @@ The clFFT library itself contains only one build dependency, but the included te
 * [FFTW]( http://www.fftw.org/ )
 
 ### OpenCL setup
-Installing the AMD APP SDK will install all the header and binary files in appropriate locations and will even define the AMDAPPSDKROOT environment variable for you.  This should be all that is needed for CMake to find it's OpenCL dependencies.  This is true across Windows/Linux.
+The current build scripts have been developed and tested against the AMD APP SDK.  Other OpenCL SDK support should be relatively easy to add to the CMake scripts and could be contributed back into the codebase.  Installing the AMD APP SDK will install all the header and binary files in appropriate locations and will even define the AMDAPPSDKROOT environment variable for you.  This should be all that is needed for CMake to find it's OpenCL dependencies.  This is true across Windows/Linux.
 
 ### Boost setup
 Boost is provided in source form, and needs to be compiled by the user.  After extracting into the desired location, the bootstrap script is run to compile the build engine, and then the program_options module should be compiled.  The following steps provide an example of compiling boost and setting up an appropriate environment variable for CMake to subsequently be able to find Boost during its configure step.
@@ -68,7 +68,7 @@ While CMake finishes configuring the projects, it prints messages in the output 
 
 ### Startup projects
 
-After a successful configuration pass, the directory specified initially in the 'Where to build the binaries:' textbox contains an 'clAmdFft.sln' file, which can be opened in the appropriate version of Visual Studio. At this point, selecting the 'Build Solution' menu item builds all the generated projects. By default, Visual Studio will have the 'ALL_BUILD' project selected as the 'Startup' project. If a particular project must be run under a debugger (such as a test program), mark it 'Startup' by first right-clicking on the project, then selecting 'Set as Startup Project'.  Then it's possible to hit the debug arrow in visual studio or hit the F10 key to single step into the test and the test framework will be under the control of the debugger.
+After a successful configuration pass, the directory specified initially in the 'Where to build the binaries:' textbox contains an 'clFFT.sln' file, which can be opened in the appropriate version of Visual Studio. At this point, selecting the 'Build Solution' menu item builds all the generated projects. By default, Visual Studio will have the 'ALL_BUILD' project selected as the 'Startup' project. If a particular project must be run under a debugger (such as a test program), mark it 'Startup' by first right-clicking on the project, then selecting 'Set as Startup Project'.  Then it's possible to hit the debug arrow in visual studio or hit the F10 key to single step into the test and the test framework will be under the control of the debugger.
 
 ### Supported compilers
 

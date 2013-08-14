@@ -4,13 +4,13 @@ While it is convenient to be able to time a particular function with a given set
 
 The are two primary python scripts that are user interact-able.
 
-## clAmdFft.measurePerformance.py
+## measurePerformance.py
 
 This script is responsible for measuring, gathering performance data and recording it in a log file. This script calls the clFFT client program in a loop, modifying program parameters in an organized fashion and scrapes stdOut for performance information. It provides a sophisticated interface that simplifies specifying test ranges and strides. It provides for extensive help information with the --help parameter
 
 ```Batchfile
-C:\clFFT\src\scripts\perf>clAmdFft.measurePerformance.py -h
-usage: clAmdFft.measurePerformance.py [-h] [--device DEVICE] [-b BATCHSIZE]
+C:\clFFT\src\scripts\perf>measurePerformance.py -h
+usage: measurePerformance.py [-h] [--device DEVICE] [-b BATCHSIZE]
                                       [-a CONSTPROBSIZE] [-x LENGTHX]
                                       [-y LENGTHY] [-z LENGTHZ]
                                       [--problemsize PROBLEMSIZE]
@@ -20,12 +20,12 @@ usage: clAmdFft.measurePerformance.py [-h] [--device DEVICE] [-b BATCHSIZE]
                                       [--ldsfraction LDSFRACTION]
                                       [--cachesize CACHESIZE]
                                       [--xfactor XFACTOR]
-                                      [--library {clamdfft}] [--label LABEL]
+                                      [--library {clfft}] [--label LABEL]
                                       [--createini CREATEINIFILENAME]
                                       [--ini INIFILENAME]
                                       [--tablefile TABLEOUTPUTFILENAME]
 
-Measure performance of the clAmdFft library
+Measure performance of the clFFT library
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -45,23 +45,23 @@ optional arguments:
                         0000,1000000-9000000:1000000'. Note that 'max' and
                         'pow10' may not be used in a list; they must be used
                         by themselves; max may only be used with --library
-                        clamdfft. (default 1)
+                        clfft. (default 1)
   -a CONSTPROBSIZE, --adaptivemax CONSTPROBSIZE
                         Max problem size that you want to maintain across the
                         invocations of client with different lengths. This is
                         adaptive and adjusts itself automtically.
   -x LENGTHX, --lengthx LENGTHX
                         length(s) of x to test; must be factors of 1, 2, 3, or
-                        5 with clAmdFft; may be a range or a comma-delimited
+                        5 with clFft; may be a range or a comma-delimited
                         list. e.g., 16-128 or 1200 or 16,2048-32768 (default
                         1)
   -y LENGTHY, --lengthy LENGTHY
                         length(s) of y to test; must be factors of 1, 2, 3, or
-                        5 with clAmdFft; may be a range or a comma-delimited
+                        5 with clFft; may be a range or a comma-delimited
                         list. e.g., 16-128 or 1200 or 16,32768 (default 1)
   -z LENGTHZ, --lengthz LENGTHZ
                         length(s) of z to test; must be factors of 1, 2, 3, or
-                        5 with clAmdFft; may be a range or a comma-delimited
+                        5 with clFft; may be a range or a comma-delimited
                         list. e.g., 16-128 or 1200 or 16,32768 (default 1)
   --problemsize PROBLEMSIZE
                         additional problems of a set size. may be used in
@@ -101,7 +101,7 @@ optional arguments:
                         problems; should be 0 or a power of 2. library
                         automatically chooses the value on a 0. may be a range
                         or a comma-delimited list. (default 0)
-  --library {clamdfft}  indicates the library to use for testing on this run
+  --library {clfft}  indicates the library to use for testing on this run
   --label LABEL         a label to be associated with all transforms performed
                         in this run. if LABEL includes any spaces, it must be
                         in "double quotes". note that the label is not saved
@@ -112,7 +112,7 @@ optional arguments:
   --createini CREATEINIFILENAME
                         create an .ini file with the given name that saves the
                         other parameters given at the command line, then quit.
-                        e.g., 'clAmdFft.performance.py -x 2048 --createini
+                        e.g., 'performance.py -x 2048 --createini
                         my_favorite_setup.ini' will create an .ini file that
                         will save the configuration for a 2048-datapoint 1D
                         FFT.
@@ -121,7 +121,7 @@ optional arguments:
   --tablefile TABLEOUTPUTFILENAME
                         save the results to a plaintext table with the file
                         name indicated. this can be used with
-                        clAmdFft.plotPerformance.py to generate graphs of the
+                        plotPerformance.py to generate graphs of the
                         data (default: table prints to screen)
 
 ```
@@ -129,7 +129,7 @@ optional arguments:
 An example of using this script to gather data is illustrated below; running to gather performance number for a few sizes - 4,16,64,256,1024.
 
 ```Batchfile
-C:\clFFT\src\scripts\perf>clAmdFft.measurePerformance.py -x 4,16,64,256,1024 -b max
+C:\clFFT\src\scripts\perf>measurePerformance.py -x 4,16,64,256,1024 -b max
 A subdirectory or file perfLog already exists.
 =========================MEASURE PERFORMANCE START===========================
 Process id of Measure Performance:14592
@@ -139,7 +139,7 @@ table header---->lengthx,lengthy,lengthz,batch,device,inlay,outlay,place,precisi
 Total combinations =  5
 
 preparing command: 1
-Executing Command: ['clAmdFft.Client.exe', '--gpu', '-x', '4', '-y', '1', '-z', '1', '--batchSize', '1048576', '--inLayout', '1', '--outLayout', '1', '', '', '-p', '10']
+Executing Command: ['Client.exe', '--gpu', '-x', '4', '-y', '1', '-z', '1', '--batchSize', '1048576', '--inLayout', '1', '--outLayout', '1', '', '', '-p', '10']
 stdout:
 
 ========================StdDev ( 2 )========================
@@ -164,7 +164,7 @@ Execution Successfull---------------
 
 
 preparing command: 2
-Executing Command: ['clAmdFft.Client.exe', '--gpu', '-x', '16', '-y', '1', '-z', '1', '--batchSize', '262144', '--inLayout', '1', '--outLayout', '1', '', '', '-p', '10']
+Executing Command: ['Client.exe', '--gpu', '-x', '16', '-y', '1', '-z', '1', '--batchSize', '262144', '--inLayout', '1', '--outLayout', '1', '', '', '-p', '10']
 stdout:
 
 ========================StdDev ( 2 )========================
@@ -189,7 +189,7 @@ Execution Successfull---------------
 
 
 preparing command: 3
-Executing Command: ['clAmdFft.Client.exe', '--gpu', '-x', '64', '-y', '1', '-z', '1', '--batchSize', '65536', '--inLayout', '1', '--outLayout', '1', '', '', '-p', '10']
+Executing Command: ['Client.exe', '--gpu', '-x', '64', '-y', '1', '-z', '1', '--batchSize', '65536', '--inLayout', '1', '--outLayout', '1', '', '', '-p', '10']
 stdout:
 
 ========================StdDev ( 2 )========================
@@ -214,7 +214,7 @@ Execution Successfull---------------
 
 
 preparing command: 4
-Executing Command: ['clAmdFft.Client.exe', '--gpu', '-x', '256', '-y', '1', '-z', '1', '--batchSize', '16384', '--inLayout', '1', '--outLayout', '1', '', '', '-p', '10']
+Executing Command: ['Client.exe', '--gpu', '-x', '256', '-y', '1', '-z', '1', '--batchSize', '16384', '--inLayout', '1', '--outLayout', '1', '', '', '-p', '10']
 stdout:
 
 ========================StdDev ( 2 )========================
@@ -239,7 +239,7 @@ Execution Successfull---------------
 
 
 preparing command: 5
-Executing Command: ['clAmdFft.Client.exe', '--gpu', '-x', '1024', '-y', '1', '-z', '1', '--batchSize', '4096', '--inLayout', '1', '--outLayout', '1', '', '', '-p', '10']
+Executing Command: ['Client.exe', '--gpu', '-x', '1024', '-y', '1', '-z', '1', '--batchSize', '4096', '--inLayout', '1', '--outLayout', '1', '', '', '-p', '10']
 stdout:
 
 ========================StdDev ( 2 )========================
@@ -278,15 +278,15 @@ lengthx,lengthy,lengthz,batch,device,inlay,outlay,place,precision,label,GFLOPS
 1024,1,1,4096,gpu,ci,ci,in,single,None,420.946
 ```
 
-This log file is then fed into the clAmdFft.plotPerformance.py script, which consumes the records and plots the results in a graph.
+This log file is then fed into the plotPerformance.py script, which consumes the records and plots the results in a graph.
 
-## clAmdFft.plotPerformance.py
+## plotPerformance.py
 
-While the logfile generated from clAmdFft.measurePerformance is sufficient for gathering performance data, it is nice to be able to generate plots with the data to be able to easily compare and contrast different sets of data. This is the purpose of clAmdFft.plotPerformance.py; this python script uses the python matplotlib ( freely available ) library to either open a window into an interactive graph, or create an image file straight to disk. It provides for extensive help information with the --help parameter
+While the logfile generated from measurePerformance is sufficient for gathering performance data, it is nice to be able to generate plots with the data to be able to easily compare and contrast different sets of data. This is the purpose of plotPerformance.py; this python script uses the python matplotlib ( freely available ) library to either open a window into an interactive graph, or create an image file straight to disk. It provides for extensive help information with the --help parameter
 
 ```Batchfile
-C:\clFFT\src\scripts\perf>clAmdFft.plotPerformance.py -h
-usage: clAmdFft.plotPerformance.py [-h] -d DATAFILE -x
+C:\clFFT\src\scripts\perf>plotPerformance.py -h
+usage: plotPerformance.py [-h] -d DATAFILE -x
                                    {x,y,z,batchsize,problemsize} [-y {gflops}]
                                    [--plot {device,precision,label}]
                                    [--title GRAPHTITLE]
@@ -295,14 +295,14 @@ usage: clAmdFft.plotPerformance.py [-h] -d DATAFILE -x
                                    [--y_axis_label YAXISLABEL]
                                    [--outputfile OUTPUTFILENAME]
 
-Plot performance of the clAmdFft library. clAmdFft.plotPerformance.py reads in
-data tables from clAmdFft. measurePerformance.py and plots their values
+Plot performance of the clFFT library. plotPerformance.py reads in
+data tables from  measurePerformance.py and plots their values
 
 optional arguments:
   -h, --help            show this help message and exit
   -d DATAFILE, --datafile DATAFILE
                         indicate a file to use as input. must be in the format
-                        output by clAmdFft.measurePerformance.py. may be used
+                        output by measurePerformance.py. may be used
                         multiple times to indicate multiple input files. e.g.,
                         -d cypressOutput.txt -d caymanOutput.txt
   -x {x,y,z,batchsize,problemsize}, --x_axis {x,y,z,batchsize,problemsize}
@@ -339,7 +339,7 @@ optional arguments:
 Once the performance of a particular run has been saved to a log file, you can instruct clAmdBlas.plotPerformance to parse the log file and create a line graph from that data. The graph below shows the performance over the data points measured.
 
 ```Batchfile
-C:\clFFT\src\scripts\perf>clAmdFft.plotPerformance.py  -x x -d results2013-07-23T16.01.52.791000.txt
+C:\clFFT\src\scripts\perf>plotPerformance.py  -x x -d results2013-07-23T16.01.52.791000.txt
 ```
 
 ![FFT sample performance plot](Perf.img/fft_sample_plot.png)

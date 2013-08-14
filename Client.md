@@ -14,7 +14,7 @@ The clFFT client program comes with the clFFT library package. This program is m
 The block below shows the help message given by the client program listing all the command line options. These options can be used to input various parameters and control the type of FFT.
 
 ```Batchfile
-C:\clFFT\bin\staging\Debug>clAmdFft.InternalClient.exe -h
+C:\clFFT\bin\staging\Debug>Client.exe -h
 clFFT client command line options:
   -h [ --help ]               produces this help message
   -v [ --version ]            Print queryable version information from the
@@ -82,40 +82,40 @@ clFFT client command line options:
 Some examples are shown below. First example is invoking a tranform of length 16. All other values are at their defaults.
 
 ```Batchfile
-C:\clFFT\bin\staging\Debug>clAmdFft.InternalClient.exe -x 16
+C:\clFFT\bin\staging\Debug>Client.exe -x 16
 
 
-                Internal Client Test *****PASS*****
+                Client Test *****PASS*****
 
 ```
 
 Next example shows a 2D double precision transform with size 50x100. 
 
 ```Batchfile
-C:\clFFT\bin\staging\Debug>clAmdFft.InternalClient.exe -x 50 -y 100 --double
+C:\clFFT\bin\staging\Debug>Client.exe -x 50 -y 100 --double
 
 
-                Internal Client Test *****PASS*****
+                Client Test *****PASS*****
 
 ```
 
 Next example shows a 1D transform with input & output having buffer layouts. The strides are 2 for input and 3 for output. The length of tranform is 1024.
 
 ```Batchfile
-C:\clFFT\bin\staging\Debug>clAmdFft.InternalClient.exe -x 1024 --inLayout 2 --outLayout 2 --isX 2 --osX 3
+C:\clFFT\bin\staging\Debug>Client.exe -x 1024 --inLayout 2 --outLayout 2 --isX 2 --osX 3
 
 
-                Internal Client Test *****PASS*****
+                Client Test *****PASS*****
 
 ```
 
 Next example shows a 2D real transform with Hermitian interleaved output. The size is set at 192x108.
 
 ```Batchfile
-C:\clFFT\bin\staging\Debug>clAmdFft.InternalClient.exe -x 192 -y 108 --inLayout 5 --outLayout 3
+C:\clFFT\bin\staging\Debug>Client.exe -x 192 -y 108 --inLayout 5 --outLayout 3
 
 
-                Internal Client Test *****PASS*****
+                Client Test *****PASS*****
 
 ```
 
@@ -124,7 +124,7 @@ Next example shows how to measure performance for a 1D 512-size tranform with ba
 In this example, the Glops is reported as 88. It is calculated using the elapsed time and standard FFT performance formula ( 5*n*log(n) / t ). The time in nanoseconds is also reported.
 
 ```Batchfile
-C:\clFFT\bin\staging\Debug>clAmdFft.InternalClient.exe -x 512 -b 100 -p 50
+C:\clFFT\bin\staging\Debug>Client.exe -x 512 -b 100 -p 50
 
 ========================StdDev ( 2 )========================
 clFFT[ 0 ]: Pruning 1 samples out of 50
