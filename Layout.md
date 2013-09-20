@@ -1,6 +1,6 @@
 ## Code layout
 
-This provides a small description of the  clBLAS directories: 
+This provides a small description of the  clFFT directories: 
 
 <pre>
 clFFT/
