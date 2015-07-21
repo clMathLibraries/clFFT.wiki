@@ -1,6 +1,6 @@
 ## Repository workflow and development process
 This repository follows the [git flow](http://nvie.com/posts/a-successful-git-branching-model/) workflow
-* A [gitflow extention](https://github.com/nvie/gitflow) has been developed to ease the use of the 'git flow' methodology, but requires manual installation by the user.  Refer to the projects wiki
+* A [gitflow extention](https://github.com/nvie/gitflow) has been developed to ease the use of the 'git flow' methodology, but requires manual installation by the user.  Refer to the projects wiki.
 
 ## Additional pages
 ### Infrastructure documents
