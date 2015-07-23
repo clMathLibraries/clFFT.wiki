@@ -36,4 +36,4 @@ The following performance graphs were collected as part of clFFT 2.6 release. Th
 * R2C_single_1D
 ![R2C_single_1D](http://clmathlibraries.github.io/clFFT/performance/images/R2C_single_1D.png)
 * R2C_double_1D
-![R2C_double_1D](http://clmathlibraries.github.io/clFFT/performance/images/R2C_single_1D.png)
+![R2C_double_1D](http://clmathlibraries.github.io/clFFT/performance/images/R2C_double_1D.png)
