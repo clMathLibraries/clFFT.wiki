@@ -24,3 +24,8 @@ On Windows®, a variety of distributions exist, but typically requires a manuall
 
 ## Forking the clFFT source from GitHub
 GitHub creates the concept of forking a project, similar in nature but separate from the idea of cloning a project. With a github user account, it is possible to 'fork' a project into your personal account repository which is a complete copy of the original repository.  At the top right corner of the clFFT GitHub page is a button that forks the clFFT code. GitHub provides an [introductory tutorial](https://help.github.com/articles/fork-a-repo) using their spoon-knife repository.  The fork will have a different upstream URL that includes the new users account name and can be used to start hacking on the code.  When the feature, bug fix or modification is finished,  a 'pull request' can be issued back to the original project if the code contribution will be useful.
+
+## Performance
+
+The following performance graphs were collected as part of clFFT 2.6 release. The images show competitive performance and performance difference over previous version. The source repo at src/scripts/perf contains performance generation scripts and instructions. The clFFT numbers were obtained with 14.301 driver on W9100. And the cuFFT (7.0) numbers were obtained on Tesla K40.
+
