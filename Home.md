@@ -29,3 +29,11 @@ GitHub creates the concept of forking a project, similar in nature but separate 
 
 The following performance graphs were collected as part of clFFT 2.6 release. The images show competitive performance and performance difference over previous version. The source repo at src/scripts/perf contains performance generation scripts and instructions. The clFFT numbers were obtained with 14.301 driver on W9100. And the cuFFT (7.0) numbers were obtained on Tesla K40.
 
+* C2C_single_1D
+![C2C_single_1D](http://clmathlibraries.github.io/clFFT/performance/images/C2C_single_1D.png)
+* C2C_double_1D
+![C2C_double_1D](http://clmathlibraries.github.io/clFFT/performance/images/C2C_double_1D.png)
+* R2C_single_1D
+![R2C_single_1D](http://clmathlibraries.github.io/clFFT/performance/images/R2C_single_1D.png)
+* R2C_double_1D
+![R2C_double_1D](http://clmathlibraries.github.io/clFFT/performance/images/R2C_single_1D.png)
