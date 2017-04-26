@@ -23,11 +23,11 @@ Boost is provided in source form, and needs to be compiled by the user.  After e
 
 1. pushd c:\code\boost_1_54_0
 2. bootstrap.bat
-3. b2 -j 4 --with-program_options address-model=64 toolset=msvc-10.0 link=static stage
-4. setx BOOST_ROOT c:\code\boost_1_54_0
+3. b2 -j 4 --with-program_options address-model=64 toolset=msvc-10.0 link=static stage install --prefix=c:\MY_INSTALL_DIR
+4. setx BOOST_ROOT c:\MY_INSTALL_DIR
 
 Linxu directions are the same, except bootstrap is a shell script and the environment variable would be set similar to
-
+By default, BOOST is installed in /user/local/
 1.  export BOOST_ROOT=/usr/local/src/boost_1_54_0
 
 ### Googletest setup
