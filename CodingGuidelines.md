@@ -54,9 +54,8 @@ public: before private:, methods before data members (variables), etc.
 ## Write Short Functions
 Prefer small and focused functions.
 # Other C++ Features
-
-##Variable-Length Arrays and alloca()
-We do not allow variable-length arrays or alloca()
+## Variable-Length Arrays and `alloca()`
+We do not allow variable-length arrays or `alloca()`
 ## Run-Time Type Information (RTTI)
 Avoid using Run Time Type Information (RTTI)
 ## Casting
